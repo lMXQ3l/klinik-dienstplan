@@ -534,7 +534,7 @@ async function refreshData(force){
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){const n=new Date();if(n.toDateString()!==now.toDateString())location.reload();else refreshData()}});
 setInterval(()=>refreshData(),15*60*1000);
 function showGate(){document.body.classList.add("locked");
-  $("view").innerHTML=`<div class="gate"><img src="icons/icon-192.png?v=2" alt=""><h1>Klinik Dienstplan</h1><p>Demo mit erfundenen Namen</p><p class="demoPw">Demo-Passwort: <b>demo</b></p>
+  $("view").innerHTML=`<div class="gate"><img src="icons/icon-192.png?v=2" alt=""><h1>Klinik Dienstplan</h1><p>Demo mit Beispieldaten</p><p class="demoPw">Demo-Passwort: <b>demo</b></p>
   <form id="gateF" autocomplete="on"><input id="gpw" type="password" autocomplete="current-password" enterkeyhint="go" placeholder="Passwort" required aria-label="Passwort"><button>Anmelden</button><div class="err" id="gErr" hidden></div></form></div>`;
   $("gateF").onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector("button"),err=$("gErr");btn.disabled=true;btn.textContent="…";err.hidden=true;
     try{const d=await login($("gpw").value);if(d){use(d);if(!getMe())openSheet();return}err.textContent="Passwort stimmt nicht.";err.hidden=false}
