@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Klinik Dienstplan</title>
+<title>Küchen-Dienstplan</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Dienstplan und Speiseplan für das Team">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Dienstplan">
+<meta name="apple-mobile-web-app-title" content="Küchen-Dienstplan">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0f1419">
 <style>
@@ -215,14 +215,80 @@ body.locked .top .msel,body.locked .top .av,body.locked .tabs,body.locked .top{d
 .sh .row2{display:flex;gap:8px}.sh .row2>*{flex:1}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut)}
 .legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gc);margin-right:5px}
-@media (min-width:700px){.board{grid-template-columns:1fr 1fr}.grp.slim{grid-column:1/-1}.fcards{grid-template-columns:1fr 1fr}}
+@media (min-width:700px){.fcards{grid-template-columns:1fr 1fr}}
 .bn{display:flex;flex-direction:column;line-height:1.02}.bn small{font-size:10.5px;font-weight:700;color:var(--mut);letter-spacing:.12em;text-transform:uppercase}.gate h1{font-size:31px}.brand{gap:6px;padding-right:10px;flex:none}.brand .pill{font-size:10px;padding:3px 7px;flex:none;white-space:nowrap}@media(max-width:380px){.brand .pill{display:none}.brand{font-size:18px;padding-right:2px}}.gate p:has(+.demoPw){margin-bottom:12px}.gate .demoPw{margin:0 0 22px;padding:8px 14px;border-radius:10px;background:color-mix(in srgb,#2d6ae0 16%,transparent);color:#9dbcff;font-size:15px}.gate .demoPw b{color:#fff;letter-spacing:.5px}
+/* ---------- Tagesansicht in Spalten ---------- */
+.bcol{display:contents}
+.board>.grp.slim{order:-1}
+@media (max-width:699px){.bcol.c2>.grp{order:0}.bcol.c1>.grp{order:1}.bcol.c3>.grp{order:2}.bcol.c1>.grp:first-child{order:-1}}
+@media (min-width:700px){
+ .board{grid-template-columns:1fr 1fr;grid-template-areas:"l l" "a b" "c b";grid-template-rows:auto auto 1fr;align-items:start}
+ .board>.grp.slim{grid-area:l}.bcol{display:grid;gap:10px;align-content:start}.bcol.c1{grid-area:a}.bcol.c2{grid-area:b}.bcol.c3{grid-area:c}
+ .bcol:empty{display:none}
+}
+.cd .sn{display:none}.me .next.nd{display:none}
+.gate h1 .gk{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+/* ---------- PC ab 1000 px ---------- */
+@media (min-width:1000px){
+ :root{--side:216px;--gut:28px}
+ .top .row{max-width:none}
+ .tabs{top:57px;bottom:0;right:auto;width:var(--side);flex-direction:column;justify-content:flex-start;border-top:none;border-right:1px solid var(--line);padding:18px 12px;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+ .tabs .in{grid-template-columns:1fr;gap:4px;max-width:none}
+ .tabs button{flex-direction:row;justify-content:flex-start;gap:14px;padding:11px 14px;min-height:0;font-size:16px;font-weight:700}
+ .tabs button:hover{background:var(--card);color:var(--ink)}
+ .tabs button[aria-current=page]{background:color-mix(in srgb,var(--blue) 15%,transparent)}
+ main{max-width:none;margin:0 0 0 var(--side);padding:22px var(--gut) 48px}
+ #view{max-width:1280px;margin:0 auto}
+ body.locked main{margin-left:0}
+ .todayb{bottom:24px;left:calc(50% + var(--side)/2)}
+ h2{font-size:30px}
+ .me{padding:16px 18px}.me .big{min-width:88px}
+ .me .next.nd{display:flex;flex-direction:column;justify-content:center;gap:6px;margin-left:auto}.me .next.nd small{font-size:12px;color:var(--mut);font-weight:600}
+ .me .next.nd>div{display:flex;gap:6px}.me .next.nd span{font-size:13px;padding:5px 10px}
+ .strip .day.today{border-color:var(--green)}
+ .strip{margin:0;padding-inline:0;scroll-padding-inline:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+ .day:hover:not(.sel){border-color:var(--mut)}
+ .board{gap:14px}
+ .rw:hover:not(.mine){background:var(--card)}
+ .note:last-child{margin-top:16px}
+ /* Monat: große Kacheln mit Dienstname */
+ .cal{gap:8px}.cal .wd{font-size:14px;font-weight:600}
+ .cd{min-height:104px;align-items:flex-start;justify-content:flex-start;padding:10px 12px;gap:4px;text-align:left}
+ .cd .dn{font-size:15px;font-weight:700}.cd b{font-size:20px}.cd .sn{display:block;font-size:12.5px;line-height:1.3;color:var(--mut)}
+ .cd.free .dn{font-size:15px}.cd.free{justify-content:flex-start}
+ .cd:hover{border-color:var(--mut)}
+ .mstat span{font-size:14px;padding:6px 12px}
+ /* Team: ganze Breite, mehr Höhe */
+ .tw{margin:0;max-height:calc(100dvh - 290px)}
+ .team .nm{min-width:150px;max-width:150px}
+ /* Essen: Woche als Tabelle */
+ .fweek{display:grid;grid-template-columns:132px repeat(var(--n),minmax(0,1fr));gap:6px}
+ .fw-h{padding:6px 10px 8px;border-bottom:2px solid var(--line)}.fw-h b{display:block;font-size:15px}.fw-h span{font-size:13px;color:var(--mut)}
+ .fw-h.we b{color:var(--mut)}.fw-h.t{border-color:var(--blue)}.fw-h.t b{color:var(--blue)}
+ .fw-l{display:flex;flex-direction:column;gap:6px;padding:12px 10px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--fc);border-left:4px solid var(--fc);background:var(--card);border-radius:12px}
+ .fw-l i{font-style:normal;font-size:20px}
+ .fw-c{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere;hyphens:auto}
+ .fw-c.t{background:color-mix(in srgb,var(--blue) 12%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 45%,transparent)}
+ .fw-c .main{font-size:14.5px;font-weight:700;line-height:1.3}.fw-c .side{font-size:13px;color:var(--mut);line-height:1.35;margin-top:3px}
+ .fw-c .alt{border-top:1px dashed var(--line);margin-top:6px;padding-top:5px}.fw-c .alt small{display:block;font-size:11px;color:var(--mut)}
+ .fw-c sup{font-size:9px;color:var(--mut);font-weight:400;margin-left:1px}
+ .fw-c .tag{display:inline-block;margin-top:6px;font-size:11px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+ .fw-c .fx{color:var(--mut)}
+ dialog.sheet{margin:auto;border-radius:22px;max-width:520px}
+}
+@media (min-width:1200px){
+ /* Tagesleiste: ganzer Monat ohne Abschneiden */
+ .strip{padding:2px 0 12px;gap:4px;overflow:visible;-webkit-mask-image:none;mask-image:none}
+ .strip .day{flex:1 1 0;min-width:0;min-height:64px}.strip .day b{font-size:17px}.strip .day span{font-size:11px}
+ /* Tag: 3 Spalten, jeder Kasten nur so hoch wie sein Inhalt */
+ .board{grid-template-columns:1fr 1.15fr 1fr;grid-template-areas:"l l l" "a b c";grid-template-rows:auto auto}
+}
 :root{--c-L:var(--c-I6);--c-F:var(--c-LD);--c-T:var(--c-I9a);--c-S:var(--c-A2)}
 </style>
 </head>
 <body>
 <header class="top"><div class="row">
-  <div class="brand"><span class="bn"><small>Klinik</small>Dienstplan</span> <span class="pill" id="pill" hidden></span></div>
+  <div class="brand"><span class="bn"><small>Klinikküche</small>Dienstplan</span> <span class="pill" id="pill" hidden></span></div>
   <select class="msel" id="month" aria-label="Monat"></select>
   <button class="av none" id="av" aria-label="Mein Profil">?</button>
 </div></header>
@@ -259,6 +325,7 @@ body.locked .top .msel,body.locked .top .av,body.locked .tabs,body.locked .top{d
 
 <script>
 "use strict";
+const DESK=matchMedia("(min-width:1000px)");
 {
 const CODES={L:"Leitung",F:"Frühdienst",T:"Tagdienst",S:"Sonderdienst",U:"Urlaub",AB:"abwesend",K:"Krankenstand",KA:"Kur",ZA:"Zeitausgleich",ZK:"Zeitkonto",FW:"Freiwunsch","?":"nicht lesbar"};
 const OFF=["U","AB","K","KA","ZA","ZK","FW"],SICK=["K","KA","AB"];
@@ -354,15 +421,15 @@ function meCard(p){
   const eff=d=>{let c=(mp.days[d-1]||"").trim();if(!c){const s=sickCover(mp.name,month,d);if(s)c=s}return c};
   const c=eff(day),isT=month===todayKey&&day===now.getDate();
   const what=!c?"Frei":OFF.includes(c)?(CODES[c]||c):`${SNAME[c]||"Dienst "+c}${TIMES[c]?" · "+TIMES[c]:""}`;
-  const next=[];for(let i=1;i<=3&&day+i<=dim(month);i++){const cc=eff(day+i),t=dt(month,day+i);next.push(`<span style="--gc:${cc?col(cc):"var(--mut)"}">${i===1?"Morgen":WD[t.getDay()]} <b>${esc(cc||"frei")}</b></span>`)}
-  return `<div class="me" style="--gc:${c?col(c):"var(--mut)"}"><div class="big"><b>${esc(c||"frei")}</b><small>${isT?"heute":`${WD[dt(month,day).getDay()]} ${day}.`}</small></div><div class="txt"><span class="who">${esc(short(me))}</span><span class="what">${esc(what)}</span>${!c||OFF.includes(c)?(()=>{const ns=nextShift(me,month,day);return ns?`<span class="nxt">Nächster Dienst: <b>${WD[dt(ns.m,ns.d).getDay()]} ${ns.d}.${+ns.m.slice(5)}.</b> · ${esc(SNAME[ns.c]||ns.c)}${TIMES[ns.c]?" "+TIMES[ns.c].split("–")[0]:""}</span>`:""})():""}</div></div>`}
+  const next=[];for(let i=1;i<=5&&day+i<=dim(month);i++){const cc=eff(day+i),t=dt(month,day+i);next.push(`<span style="--gc:${cc?col(cc):"var(--mut)"}">${i===1?"Morgen":WD[t.getDay()]} <b>${esc(cc||"frei")}</b></span>`)}
+  return `<div class="me" style="--gc:${c?col(c):"var(--mut)"}"><div class="big"><b>${esc(c||"frei")}</b><small>${isT?"heute":`${WD[dt(month,day).getDay()]} ${day}.`}</small></div><div class="txt"><span class="who">${esc(short(me))}</span><span class="what">${esc(what)}</span>${!c||OFF.includes(c)?(()=>{const ns=nextShift(me,month,day);return ns?`<span class="nxt">Nächster Dienst: <b>${WD[dt(ns.m,ns.d).getDay()]} ${ns.d}.${+ns.m.slice(5)}.</b> · ${esc(SNAME[ns.c]||ns.c)}${TIMES[ns.c]?" "+TIMES[ns.c].split("–")[0]:""}</span>`:""})():""}</div>${next.length?`<div class="next nd"><small>Die nächsten Tage</small><div>${next.join("")}</div></div>`:""}</div>`}
 /* Neu seit dem letzten Besuch: eigene Dienste ab heute vergleichen */
 function renderDay(){
   const p=plans[month],v=$("view");if(!p){v.innerHTML=`<p class="empty">Noch kein Plan da.</p>`;return}
   const n=dim(month);if(!day||day>n)day=month===todayKey?now.getDate():1;
   const me=getMe(),mp=p.people.find(x=>x.name===me);
   let strip="";for(let d=1;d<=n;d++){const t=dt(month,d),w=t.getDay(),c=mp?(mp.days[d-1]||"").trim():"",isT=month===todayKey&&d===now.getDate();
-    strip+=`<button class="day${d===day?" sel":""}${isT?" today":""}${w%6===0||holiday(t)?" we":""}${holiday(t)?" hol":""}" data-d="${d}" role="tab" aria-selected="${d===day}" style="${c?`--gc:${col(c)}`:""}"><span>${isT?"heute":WD[w]}</span><b>${d}</b><i>${c?esc(c):""}</i></button>`}
+    strip+=`<button class="day${d===day?" sel":""}${isT?" today":""}${w%6===0||holiday(t)?" we":""}${holiday(t)?" hol":""}" data-d="${d}" role="tab" aria-selected="${d===day}" style="${c?`--gc:${col(c)}`:""}"><span>${isT&&!DESK.matches?"heute":WD[w]}</span><b>${d}</b><i>${c?esc(c):""}</i></button>`}
   const groups={},sickWE=new Set();
   p.people.forEach(x=>{let c=(x.days[day-1]||"").trim();if(!c){const s=sickCover(x.name,month,day);if(s){c=s;sickWE.add(x.name)}}if(c)(groups[c]=groups[c]||[]).push(x)});
   if(!groups.L&&bossExtra(month,day,p))groups.L=[{name:BOSS(),info:"",days:[]}];
@@ -379,7 +446,7 @@ function renderDay(){
   const chipF=x=>`<div class="rw${x.name===me?" mine":""}"><span class="n">${nm(x.name)}</span><small class="nx">${esc(nxt(x))}</small>${x.info?`<small>${esc(x.info)}</small>`:""}</div>`;
   v.innerHTML=meCard(p)+`<div class="strip" id="strip" role="tablist" aria-label="Tage">${strip}</div>`+
    `<div class="head"><div><h2>${WDL[d.getDay()]}, ${day}. ${MON[d.getMonth()]}</h2>${hol?`<div class="note" style="margin:4px 0 0;color:var(--red)">${esc(hol)}</div>`:""}</div><div class="count"><b>${nWork}</b>im Dienst${getView()==="leitung"&&nSick?`<span class="sk">${nSick} krank</span>`:""}</div></div>`+
-   `<div class="board">${work.map(c=>grp(c,c==="L"?"slim":"")).join("")||`<p class="empty">An diesem Tag ist niemand eingetragen.</p>`}${off.map(c=>grp(c,"off")).join("")}${free.length?`<details class="grp off" style="--gc:var(--mut)"${freeOpen?" open":""} id="freeD"><summary><h3><span>Frei</span><em>${free.length}</em></h3></summary><div class="rows"><p class="fh">Nächster Dienst</p>${free.slice().sort((a,b)=>a.name.localeCompare(b.name,"de")).map(chipF).join("")}</div></details>`:""}</div>`+
+   `<div class="board">${work.length?"":`<p class="empty">An diesem Tag ist niemand eingetragen.</p>`}${groups.L?grp("L","slim"):""}<div class="bcol c1">${work.filter(c=>c!=="L"&&c!=="T").map(c=>grp(c,"")).join("")}</div><div class="bcol c2">${groups.T?grp("T",""):""}</div><div class="bcol c3">${off.map(c=>grp(c,"off")).join("")}${free.length?`<details class="grp off" style="--gc:var(--mut)"${freeOpen?" open":""} id="freeD"><summary><h3><span>Frei</span><em>${free.length}</em></h3></summary><div class="rows"><p class="fh">Nächster Dienst</p>${free.slice().sort((a,b)=>a.name.localeCompare(b.name,"de")).map(chipF).join("")}</div></details>`:""}</div></div>`+
    (sws.length?`<p class="swl">↔ Getauscht: ${sws.map(c=>{const d1=inD(c.d1,dk(month,day));return esc(`${short(d1?c.b:c.a)} kommt für ${short(d1?c.a:c.b)}`)}).join(" · ")}</p>`:"")+
    `<p class="note">Tipp: Nach links oder rechts wischen wechselt den Tag.</p>`;
   const s=$("strip").querySelector(".sel");if(s)s.scrollIntoView({inline:"center",block:"nearest"});
@@ -388,7 +455,7 @@ function renderDay(){
 }
 let slideDir=0;
 const setDay=d=>{if(!d||d===day)return;slideDir=d>day?1:-1;day=d;render()};
-let freeOpen=false;
+let freeOpen=DESK.matches;
 
 /* ---------- Monat ---------- */
 function renderMonth(){
@@ -403,7 +470,7 @@ function renderMonth(){
   h+=`<div class="mstat"><span><b>${nW}</b> Dienste</span><span><b>${nF}</b> frei</span>${Object.keys(ABW).filter(k=>ab[k]).map(k=>`<span><b>${ab[k]}</b> ${ABW[k]}</span>`).join("")}</div><div class="cal">${["Mo","Di","Mi","Do","Fr","Sa","So"].map((w,i)=>`<div class="wd${i>4?" we":""}">${w}</div>`).join("")}`;
   h+="<div></div>".repeat((dt(month,1).getDay()+6)%7);
   for(let d=1;d<=n;d++){const {c,cov}=eff[d],isT=month===todayKey&&d===now.getDate();
-    const tt=dt(month,d),hl=holiday(tt);h+=`<button class="cd ${!c?"free":OFF.includes(c)?"off":"work"}${cov?" cov":""}${isT?" today":""}${tt.getDay()%6===0?" we":""}${hl?" hol":""}" data-d="${d}" style="--gc:${c?col(c):"var(--mut)"}" aria-label="${d}. ${esc(c?(CODES[c]||c):"frei")}${hl?", "+esc(hl):""}"><span class="dn">${d}</span><b>${c?esc(c):"frei"}</b></button>`}
+    const tt=dt(month,d),hl=holiday(tt);h+=`<button class="cd ${!c?"free":OFF.includes(c)?"off":"work"}${cov?" cov":""}${isT?" today":""}${tt.getDay()%6===0?" we":""}${hl?" hol":""}" data-d="${d}" style="--gc:${c?col(c):"var(--mut)"}" aria-label="${d}. ${esc(c?(CODES[c]||c):"frei")}${hl?", "+esc(hl):""}"><span class="dn">${d}</span><b>${c?esc(c):"frei"}</b>${c?`<small class="sn">${esc(OFF.includes(c)?(CODES[c]||c):(SNAME[c]||c))}${!OFF.includes(c)&&TIMES[c]?`<br>${TIMES[c]}`:""}</small>`:""}</button>`}
   v.innerHTML=h+`</div><p class="note">Tippe auf einen Tag, um zu sehen, wer Dienst hat.</p>`;
 }
 
@@ -455,6 +522,7 @@ function renderFood(){const v=$("view");
   if(!food||!food.tage){v.innerHTML=`<div class="head"><h2>Speiseplan</h2></div><p class="empty">${food===null?"Speiseplan wird geladen …":"Noch kein Speiseplan da."}</p>`;return}
   const keys=Object.keys(food.tage).sort();let show=keys.filter(k=>k>=todayStr);if(!show.length)show=keys.slice(-7);
   if(!foodDay||!show.includes(foodDay))foodDay=show[0];
+  if(DESK.matches)return renderFoodWeek(show);
   const k=foodDay,f=food.tage[k],d=new Date(k+"T12:00");
   let h=`<div class="head"><h2>Speiseplan</h2><div class="count">Personal</div></div>`;
   h+=`<div class="strip" role="tablist" aria-label="Speiseplan-Tage">${show.map(x=>{const dd=new Date(x+"T12:00"),isT=x===todayStr;return `<button class="day${x===k?" sel":""}${isT?" today":""}${dd.getDay()%6===0?" we":""}" data-fk="${x}" role="tab" aria-selected="${x===k}"><span>${isT?"heute":WD[dd.getDay()]}</span><b>${dd.getDate()}</b><i></i></button>`}).join("")}</div>`;
@@ -467,6 +535,17 @@ function renderFood(){const v=$("view");
   h+=`<p class="note">Wird jede Woche automatisch übernommen${food.aktualisiert?` · zuletzt am ${new Date(food.aktualisiert+"T12:00").toLocaleDateString("de-AT")}`:""}. Kleine Buchstaben = Allergene.</p>`;
   v.innerHTML=h;const sb=v.querySelector(".strip .sel");if(sb)sb.scrollIntoView({inline:"center",block:"nearest"});
 }
+
+function foodBody(c,txt){if(!txt)return `<span class="fx">–</span>`;
+  if(c==="suppe")return txt.split(/ oder /).map((p,i)=>i?`<div class="alt"><small>oder</small><div class="main">${dishHTML(p)}</div></div>`:`<div class="main">${dishHTML(p)}</div>`).join("");
+  const [m,sd]=dishSplit(txt);return `<div class="main">${dishHTML(m)}</div>${sd?`<div class="side">${dishHTML(sd)}</div>`:""}`}
+function renderFoodWeek(show){const v=$("view"),days=show.slice(0,7);
+  let h=`<div class="head"><h2>Speiseplan</h2><div class="count">Personal · ${days.length} Tage</div></div><div class="fweek" style="--n:${days.length}"><div class="fw-h"></div>`;
+  h+=days.map(x=>{const dd=new Date(x+"T12:00"),isT=x===todayStr;return `<div class="fw-h${isT?" t":""}${dd.getDay()%6===0?" we":""}"><b>${isT?"heute":WDL[dd.getDay()]}</b><span>${dd.getDate()}. ${MON[dd.getMonth()]}</span></div>`}).join("");
+  FCAT.forEach(([c,l,ic,cv])=>{if(!days.some(x=>food.tage[x][c]))return;
+    h+=`<div class="fw-l" style="--fc:var(${cv})"><i aria-hidden="true">${ic}</i>${l}</div>`+days.map(x=>{const t=food.tage[x][c];return `<div class="fw-c${x===todayStr?" t":""}" style="--fc:var(${cv})">${foodBody(c,t)}${t&&/\bvegan/i.test(t)?`<span class="tag">vegan</span>`:""}</div>`}).join("")});
+  h+=`</div><p class="note">Wird jede Woche automatisch übernommen${food.aktualisiert?` · zuletzt am ${new Date(food.aktualisiert+"T12:00").toLocaleDateString("de-AT")}`:""}. Kleine Buchstaben = Allergene.</p>`;
+  v.innerHTML=h}
 
 /* ---------- Profil / Anmelden ---------- */
 function renderSheet(){
@@ -497,6 +576,7 @@ $("sheet").addEventListener("submit",async e=>{e.preventDefault();const pw=$("pw
   btn.disabled=false;btn.textContent="Anmelden"});
 
 /* ---------- Navigation ---------- */
+DESK.addEventListener("change",()=>{freeOpen=DESK.matches;if(data)render()});
 function render(){renderTop();if(mode==="food")renderFood();else if(mode==="team")renderTeam();else if(mode==="month")renderMonth();else renderDay();
   const tb=$("todayB");tb.hidden=!plans[todayKey]||mode==="food"||(month===todayKey&&(mode!=="day"||day===now.getDate()))}
 const go=m=>{mode=m;ls.set("bp-mode",m);render();scrollTo({top:0})};
@@ -536,7 +616,7 @@ async function refreshData(force){
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){const n=new Date();if(n.toDateString()!==now.toDateString())location.reload();else refreshData()}});
 setInterval(()=>refreshData(),15*60*1000);
 function showGate(){document.body.classList.add("locked");
-  $("view").innerHTML=`<div class="gate"><img src="icons/icon-192.png?v=2" alt=""><h1>Klinik Dienstplan</h1><p>Demo mit Beispieldaten</p><p class="demoPw">Demo-Passwort: <b>demo</b></p>
+  $("view").innerHTML=`<div class="gate"><img src="icons/icon-192.png?v=2" alt=""><h1><small class="gk">Klinikküche</small>Dienstplan</h1><p>Demo mit Beispieldaten</p><p class="demoPw">Demo-Passwort: <b>demo</b></p>
   <form id="gateF" autocomplete="on"><input id="gpw" type="password" autocomplete="current-password" enterkeyhint="go" placeholder="Passwort" required aria-label="Passwort"><button>Anmelden</button><div class="err" id="gErr" hidden></div></form></div>`;
   $("gateF").onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector("button"),err=$("gErr");btn.disabled=true;btn.textContent="…";err.hidden=true;
     try{const d=await login($("gpw").value);if(d){use(d);if(!getMe())openSheet();return}err.textContent="Passwort stimmt nicht.";err.hidden=false}
