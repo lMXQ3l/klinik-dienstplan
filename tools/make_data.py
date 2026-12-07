@@ -7,7 +7,6 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PW, ITER = "demo", 310000
-DATA_VER = "2026-12-07b"   # bei neuen Beispieldaten ändern: setzt "Neu seit deinem letzten Besuch" auf allen Handys zurück
 rnd = random.Random(2026)
 
 
@@ -142,5 +141,5 @@ for (y, m) in months:
             ch.append({"type": "tausch", "a": a, "b": b, "d1": f"{key}-{rnd.choice(da):02d}", "d2": f"{key}-{rnd.choice(db):02d}", "at": f"{key}-01T08:00:00"}); break
     plans[key] = {"month": key, "source": "Beispielplan", "people": people, "changes": ch}
 
-json.dump(enc({"role": "demo", "ver": DATA_VER, "boss": "", "favs": [BOSS, DEPUTY], "plans": plans}, PW), open(os.path.join(ROOT, "team.enc.json"), "w"))
+json.dump(enc({"role": "demo", "boss": "", "favs": [BOSS, DEPUTY], "plans": plans}, PW), open(os.path.join(ROOT, "team.enc.json"), "w"))
 print(f"demo ok: {len(NAMES)} Personen, {months[0][0]}-{months[0][1]:02d} … {months[-1][0]}-{months[-1][1]:02d}")

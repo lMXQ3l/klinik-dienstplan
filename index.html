@@ -58,7 +58,6 @@ h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.1
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bar);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid var(--line);padding:6px var(--gut) calc(6px + var(--safe-b));display:flex;justify-content:center}
 .tabs .in{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:520px}
 .tabs button{border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;border-radius:12px;color:var(--mut);font-size:12px;font-weight:600;min-height:52px}
-.tabs button.dot{position:relative}.tabs button.dot::after{content:"";position:absolute;top:5px;left:calc(50% + 7px);width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
 .tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-current=page]{color:var(--blue)}
 .tabs button[aria-current=page] svg{stroke-width:2.4}
@@ -70,10 +69,10 @@ h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.1
 .me .who{font-size:17px;font-weight:800;color:var(--ink);line-height:1.15}.me .what{font-size:16px;font-weight:600;line-height:1.2;color:var(--mut)}
 .me .next{display:flex;gap:6px;flex-wrap:wrap}
 .me .next span{font-size:12px;padding:3px 8px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--mut)}.me .next span b{color:var(--gc);font-weight:700}
-.news{border-radius:16px;padding:12px 14px;margin:0 0 12px;background:color-mix(in srgb,var(--blue) 11%,var(--card));border:1px solid color-mix(in srgb,var(--blue) 50%,var(--line))}
-.news .nh{display:flex;align-items:center;justify-content:space-between;gap:10px}.news .nh b{font-size:15px;color:var(--ink)}
-.news button{flex:none;border:0;border-radius:99px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;background:var(--blue);color:#fff}
-.news ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px}.news li{font-size:15px;color:var(--mut)}.news li b{color:var(--ink)}.news li s{opacity:.7}.news .mo{font-size:13px}.news .nsum{margin:8px 0 10px;font-size:15px;color:var(--mut);line-height:1.35}.news .nsum b{color:var(--ink)}.news .nlink{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+
+
+
+
 .pick{width:100%;border:1.5px dashed var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--bg));color:var(--blue);border-radius:16px;padding:14px;font-weight:700;margin:0 0 12px;text-align:left}
 /* day strip */
 .strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 10px;scrollbar-width:none;margin:0 calc(-1*var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut)}
@@ -358,31 +357,6 @@ function meCard(p){
   const next=[];for(let i=1;i<=3&&day+i<=dim(month);i++){const cc=eff(day+i),t=dt(month,day+i);next.push(`<span style="--gc:${cc?col(cc):"var(--mut)"}">${i===1?"Morgen":WD[t.getDay()]} <b>${esc(cc||"frei")}</b></span>`)}
   return `<div class="me" style="--gc:${c?col(c):"var(--mut)"}"><div class="big"><b>${esc(c||"frei")}</b><small>${isT?"heute":`${WD[dt(month,day).getDay()]} ${day}.`}</small></div><div class="txt"><span class="who">${esc(short(me))}</span><span class="what">${esc(what)}</span>${!c||OFF.includes(c)?(()=>{const ns=nextShift(me,month,day);return ns?`<span class="nxt">Nächster Dienst: <b>${WD[dt(ns.m,ns.d).getDay()]} ${ns.d}.${+ns.m.slice(5)}.</b> · ${esc(SNAME[ns.c]||ns.c)}${TIMES[ns.c]?" "+TIMES[ns.c].split("–")[0]:""}</span>`:""})():""}</div></div>`}
 /* Neu seit dem letzten Besuch: eigene Dienste ab heute vergleichen */
-const seenKey=()=>"bp-seen-"+role;
-function snapMe(me){const m={};Object.keys(plans).forEach(k=>{const x=plans[k].people.find(q=>q.name===me);if(x)m[k]=x.days.map(c=>(c||"").trim())});return{name:me,m,v:data&&data.ver||""}}
-const NEWS_DAYS=28,NEWS_MAX=5;
-/* Demo: beim ersten Öffnen (oder nach neuen Beispieldaten) 3 Beispiel-Änderungen in der eigenen Zeile */
-function demoBaseline(cur){const b=JSON.parse(JSON.stringify(cur)),out=[];
-  for(let i=1;i<=14&&out.length<3;i++){const t=new Date(now);t.setDate(t.getDate()+i);const k=`${t.getFullYear()}-${pad(t.getMonth()+1)}`,d=t.getDate()-1,row=b.m[k];if(!row)continue;
-    const c=row[d]||"",want=out.length===1?"":"x";if(OFF.includes(c))continue;
-    if(want==="x"&&c&&!["L","S"].includes(c)){row[d]=out.length?(c==="T"?"F":"T"):"";out.push(1)}else if(want===""&&!c){row[d]="T";out.push(1)}}
-  return b}
-function newsItems(){
-  const me=getMe();if(!me)return [];
-  const cur=snapMe(me);let seen=null;try{seen=JSON.parse(ls.get(seenKey())||"null")}catch(e){}
-  if(!seen||seen.name!==me||!seen.m||(seen.v||"")!==cur.v){seen=role==="demo"?demoBaseline(cur):cur;ls.set(seenKey(),JSON.stringify(seen));if(role!=="demo")return []}
-  const lim=new Date(now);lim.setDate(lim.getDate()+NEWS_DAYS);const limStr=dk(`${lim.getFullYear()}-${pad(lim.getMonth()+1)}`,lim.getDate());
-  const items=[],WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
-  Object.keys(cur.m).sort().forEach(k=>{if(k<todayKey||dk(k,1)>limStr)return;const a=seen.m[k],b=cur.m[k];
-    if(!a){items.push(`Neuer Plan: <b>${MON[+k.slice(5)-1]} ${k.slice(0,4)}</b>`);return}
-    b.forEach((c,i)=>{const d=dk(k,i+1);if(d<todayStr||d>limStr||(a[i]||"")===c)return;
-      items.push(`${WD[dt(k,i+1).getDay()]} ${i+1}.${+k.slice(5)}.: <s>${esc(a[i]||"frei")}</s> → <b>${esc(c||"frei")}</b>`)})});
-  if(!items.length)ls.set(seenKey(),JSON.stringify(cur));
-  return items}
-function newsCard(){const items=newsItems();if(!items.length)return "";
-  const head=`<div class="nh"><b>🔔 Neu seit deinem letzten Besuch</b><button id="newsOk">Gesehen</button></div>`;
-  if(items.length>NEWS_MAX)return `<div class="news" role="status">${head}<p class="nsum">Dein Plan wurde neu veröffentlicht – <b>${items.length} Dienste</b> in den nächsten 4 Wochen geändert.</p><button class="nlink" id="newsSee">Im Monat ansehen</button></div>`;
-  return `<div class="news" role="status">${head}<ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul></div>`}
 function renderDay(){
   const p=plans[month],v=$("view");if(!p){v.innerHTML=`<p class="empty">Noch kein Plan da.</p>`;return}
   const n=dim(month);if(!day||day>n)day=month===todayKey?now.getDate():1;
@@ -403,15 +377,13 @@ function renderDay(){
   const free=p.people.filter(x=>!(x.days[day-1]||"").trim()&&!sickWE.has(x.name));
   const nxt=x=>{const ns=nextShift(x.name,month,day);return ns?(ns.m===month&&ns.d===day+1?`morgen ${ns.c}`:`${WD[dt(ns.m,ns.d).getDay()]} ${ns.d}. ${ns.c}`):""};
   const chipF=x=>`<div class="rw${x.name===me?" mine":""}"><span class="n">${nm(x.name)}</span><small class="nx">${esc(nxt(x))}</small>${x.info?`<small>${esc(x.info)}</small>`:""}</div>`;
-  v.innerHTML=newsCard()+meCard(p)+`<div class="strip" id="strip" role="tablist" aria-label="Tage">${strip}</div>`+
+  v.innerHTML=meCard(p)+`<div class="strip" id="strip" role="tablist" aria-label="Tage">${strip}</div>`+
    `<div class="head"><div><h2>${WDL[d.getDay()]}, ${day}. ${MON[d.getMonth()]}</h2>${hol?`<div class="note" style="margin:4px 0 0;color:var(--red)">${esc(hol)}</div>`:""}</div><div class="count"><b>${nWork}</b>im Dienst${getView()==="leitung"&&nSick?`<span class="sk">${nSick} krank</span>`:""}</div></div>`+
    `<div class="board">${work.map(c=>grp(c,c==="L"?"slim":"")).join("")||`<p class="empty">An diesem Tag ist niemand eingetragen.</p>`}${off.map(c=>grp(c,"off")).join("")}${free.length?`<details class="grp off" style="--gc:var(--mut)"${freeOpen?" open":""} id="freeD"><summary><h3><span>Frei</span><em>${free.length}</em></h3></summary><div class="rows"><p class="fh">Nächster Dienst</p>${free.slice().sort((a,b)=>a.name.localeCompare(b.name,"de")).map(chipF).join("")}</div></details>`:""}</div>`+
    (sws.length?`<p class="swl">↔ Getauscht: ${sws.map(c=>{const d1=inD(c.d1,dk(month,day));return esc(`${short(d1?c.b:c.a)} kommt für ${short(d1?c.a:c.b)}`)}).join(" · ")}</p>`:"")+
    `<p class="note">Tipp: Nach links oder rechts wischen wechselt den Tag.</p>`;
   const s=$("strip").querySelector(".sel");if(s)s.scrollIntoView({inline:"center",block:"nearest"});
   const fd=$("freeD");if(fd)fd.ontoggle=()=>{freeOpen=fd.open};
-  const nb=$("newsOk");if(nb)nb.onclick=()=>{ls.set(seenKey(),JSON.stringify(snapMe(getMe())));render()};
-  const ns=$("newsSee");if(ns)ns.onclick=()=>{ls.set(seenKey(),JSON.stringify(snapMe(getMe())));const t=document.querySelector('.tabs button[data-mode=month]');if(t)t.click()};
   if(slideDir){const cl=slideDir>0?"inR":"inL";v.querySelectorAll(".head,.board").forEach(el=>el.classList.add(cl));slideDir=0}
 }
 let slideDir=0;
@@ -525,7 +497,7 @@ $("sheet").addEventListener("submit",async e=>{e.preventDefault();const pw=$("pw
   btn.disabled=false;btn.textContent="Anmelden"});
 
 /* ---------- Navigation ---------- */
-function render(){renderTop();{const tb=document.querySelector('.tabs button[data-mode="day"]');if(tb)tb.classList.toggle("dot",mode!=="day"&&newsItems().length>0)}if(mode==="food")renderFood();else if(mode==="team")renderTeam();else if(mode==="month")renderMonth();else renderDay();
+function render(){renderTop();if(mode==="food")renderFood();else if(mode==="team")renderTeam();else if(mode==="month")renderMonth();else renderDay();
   const tb=$("todayB");tb.hidden=!plans[todayKey]||mode==="food"||(month===todayKey&&(mode!=="day"||day===now.getDate()))}
 const go=m=>{mode=m;ls.set("bp-mode",m);render();scrollTo({top:0})};
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-mode]");if(b)go(b.dataset.mode)});
