@@ -283,6 +283,44 @@ body.locked .top .msel,body.locked .top .av,body.locked .tabs,body.locked .top{d
  /* Tag: 3 Spalten, jeder Kasten nur so hoch wie sein Inhalt */
  .board{grid-template-columns:1fr 1.15fr 1fr;grid-template-areas:"l l l" "a b c";grid-template-rows:auto auto}
 }
+/* Allergene */
+.fcard{cursor:pointer}.fcard .alg,.fw-c .alg{display:none;margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:14px;color:var(--mut);line-height:1.35}
+.fcard .alg b,.fw-c .alg b{color:var(--ink)}
+.fcard.open .alg,.fw-c.open .alg{display:block}
+.fcard:focus-visible,.fw-c:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.algleg{margin-top:14px;background:var(--card);border-radius:14px;padding:10px 14px}
+.algleg summary{cursor:pointer;font-weight:700;font-size:15px}
+.algg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px;margin-top:10px;font-size:14px;color:var(--mut)}
+.algg b{display:inline-block;width:22px;color:var(--ink)}
+@media (hover:hover){.fw-c{cursor:default}.fw-c:hover .alg{display:block}}
+/* Profil: Darstellung, Installieren, Datenschutz */
+#themeBox small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+#instBox summary{cursor:pointer}.steps{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;line-height:1.4}
+.ds{margin:0;padding-left:18px;display:grid;gap:9px;font-size:15px;line-height:1.4;color:var(--mut)}.ds b{color:var(--ink)}
+/* helles Design */
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=light] .rw.mine{background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+/* Drucken */
+.printb{display:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:700}
+.ptitle{display:none}
+@media (min-width:1000px){.printb{display:inline-flex}}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ :root{color-scheme:light!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff}
+ .top,.tabs,.todayb,.tq,.tbtns,#tqNone,.printb,.panel,.note,.backb,dialog{display:none!important}
+ main{margin:0!important;padding:0!important;max-width:none!important}#view{max-width:none!important}
+ .ptitle{display:inline}.head{margin:0 0 4mm}.head h2{font-size:16pt}
+ .tw{max-height:none!important;overflow:visible!important;border:none;margin:0!important}
+ .team{font-size:7.5pt;width:100%}
+ .team thead th,.team .nm,.team tfoot td,.team tfoot th,.team tr.mine th,.team tr.mine td{position:static!important}
+ .team thead th{min-width:0;padding:1px 0}.team thead th b{font-size:8pt}
+ .team td button{min-width:0;height:auto;line-height:1.5}
+ .team .nm{min-width:0;max-width:none;padding:0 3px}.team .nm small{display:none}
+ .team td.td,.team th.td{box-shadow:none}
+ .team tr{break-inside:avoid}
+}
 :root{--c-L:var(--c-I6);--c-F:var(--c-LD);--c-T:var(--c-I9a);--c-S:var(--c-A2)}
 </style>
 </head>
@@ -311,6 +349,9 @@ body.locked .top .msel,body.locked .top .av,body.locked .tabs,body.locked .top{d
   <div id="whoBox"><label for="who">Ich bin</label><select id="who"></select><div class="meFix" id="meFix" hidden></div></div>
   <div id="authBox"></div>
   <div class="box" id="viewBox"></div>
+  <div class="box" id="themeBox"></div>
+  <div class="box" id="instBox"></div>
+  <button class="btn sec" id="dsB">🔒 Datenschutz &amp; Sicherheit</button>
   <div class="box" id="info"></div>
   <button class="btn sec" id="shClose">Fertig</button>
   <div id="outBox"></div>
@@ -326,6 +367,10 @@ body.locked .top .msel,body.locked .top .av,body.locked .tabs,body.locked .top{d
 <script>
 "use strict";
 const DESK=matchMedia("(min-width:1000px)");
+const getTheme=()=>{try{return localStorage.getItem("demo-bp-theme")==="light"?"light":"dark"}catch(e){return "dark"}};
+function setTheme(t){try{localStorage.setItem("demo-bp-theme",t)}catch(e){}applyTheme()}
+function applyTheme(){const t=getTheme();document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#ffffff":"#0f1419"}
+applyTheme();
 {
 const CODES={L:"Leitung",F:"Frühdienst",T:"Tagdienst",S:"Sonderdienst",U:"Urlaub",AB:"abwesend",K:"Krankenstand",KA:"Kur",ZA:"Zeitausgleich",ZK:"Zeitkonto",FW:"Freiwunsch","?":"nicht lesbar"};
 const OFF=["U","AB","K","KA","ZA","ZK","FW"],SICK=["K","KA","AB"];
@@ -484,7 +529,7 @@ function renderTeam(){
   const p=plans[month],v=$("view");if(!p){v.innerHTML=`<p class="empty">Noch kein Plan da.</p>`;return}
   const n=dim(month),me=getMe(),swC=new Set();
   Object.values(plans).forEach(q=>(q.changes||[]).forEach(c=>{if(c.type==="tausch")[].concat(c.d1,c.d2).forEach(k=>{swC.add(k+"|"+c.a);swC.add(k+"|"+c.b)})}));
-  let h=`<div class="head"><h2>${esc(mLabel(month))}</h2></div><input class="tq" id="tq" type="search" name="bp-filter" placeholder="Name suchen …" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" enterkeyhint="search" value="${esc(teamQ)}"><p class="note" id="tqNone" hidden style="margin:-4px 0 10px">Kein Name gefunden. <button id="tqClr" style="border:none;background:none;color:var(--blue);font-weight:700;padding:0">Suche löschen</button></p><div class="tbtns"><button id="bChg">↔ Änderungen${(p.changes||[]).length?` <b>${(p.changes||[]).length}</b>`:""}</button><button id="bLeg">Abkürzungen</button></div><div class="tw"><table class="team"><thead><tr><th class="nm">Name</th>`;
+  let h=`<div class="head"><h2>${esc(mLabel(month))}<span class="ptitle"> · Dienstplan Klinikküche</span></h2><button class="printb" id="printB">🖨 Drucken</button></div><input class="tq" id="tq" type="search" name="bp-filter" placeholder="Name suchen …" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" enterkeyhint="search" value="${esc(teamQ)}"><p class="note" id="tqNone" hidden style="margin:-4px 0 10px">Kein Name gefunden. <button id="tqClr" style="border:none;background:none;color:var(--blue);font-weight:700;padding:0">Suche löschen</button></p><div class="tbtns"><button id="bChg">↔ Änderungen${(p.changes||[]).length?` <b>${(p.changes||[]).length}</b>`:""}</button><button id="bLeg">Abkürzungen</button></div><div class="tw"><table class="team"><thead><tr><th class="nm">Name</th>`;
   const cls=[];for(let d=1;d<=n;d++){const t=dt(month,d),w=t.getDay(),hol=holiday(t),isT=month===todayKey&&d===now.getDate();cls[d]=`${w%6===0||hol?"we":""}${isT?" td":""}${w===1&&d>1?" wk":""}`;h+=`<th class="${cls[d]}${hol?" hol":""}" title="${esc(hol)}">${WD[w]}<b>${d}</b></th>`}
   h+=`</tr></thead><tbody>`;const cnt=Array(n+1).fill(0);
   p.people.slice().sort((a,b)=>(b.name===me)-(a.name===me)).forEach(x=>{const [ln,fn]=x.name.split(",");h+=`<tr class="${x.name===me?"mine":""}" data-n="${esc(x.name.toLowerCase())}"><th class="nm" title="${esc(x.name)}"><b>${esc(ln.trim())}</b><small>${esc((fn||"").trim())}${x.info?` · ${esc(x.info)}`:""}</small></th>`;
@@ -517,6 +562,10 @@ let teamQ="";
 /* ---------- Essen ---------- */
 const FCAT=[["suppe","Tagessuppe","🥣","--c-I2"],["klassiker","Klassiker","🍽","--c-LD"],["chef","Chef's Spezial","⭐","--c-I6"],["fleischlos","Bewusst fleischlos","🌱","--green"],["topf","Suppentopf","🍲","--c-A2"]];
 const dishHTML=t=>esc(t).replace(/\s*\{([^}]*)\}/g,(m,a)=>`<sup>${a.replace(/,/g,", ")}</sup>`);
+const ALG={A:"Gluten",B:"Krebstiere",C:"Ei",D:"Fisch",E:"Erdnuss",F:"Soja",G:"Milch / Laktose",H:"Schalenfrüchte (Nüsse)",L:"Sellerie",M:"Senf",N:"Sesam",O:"Sulfite",P:"Lupinen",R:"Weichtiere"};
+function algOf(t){const s=new Set();(t||"").replace(/\{([^}]*)\}/g,(m,a)=>{a.split(/[,\s]+/).forEach(x=>{if(ALG[x])s.add(x)})});return Object.keys(ALG).filter(k=>s.has(k))}
+const algLine=t=>{const a=algOf(t);return `<div class="alg">${a.length?`<b>Enthält:</b> ${a.map(k=>esc(ALG[k])).join(", ")}`:"Keine Allergene angegeben"}</div>`};
+const algLegend=()=>`<details class="algleg"><summary>Allergene erklärt</summary><div class="algg">${Object.entries(ALG).map(([k,v])=>`<span><b>${k}</b>${esc(v)}</span>`).join("")}</div></details>`;
 function dishSplit(t){const m=t.match(/^(.*?(?:\{[^}]*\})?)\s+((?:mit|auf|und)\s.*)$/);return m?[m[1],m[2]]:[t,""]}
 function renderFood(){const v=$("view");
   if(!food||!food.tage){v.innerHTML=`<div class="head"><h2>Speiseplan</h2></div><p class="empty">${food===null?"Speiseplan wird geladen …":"Noch kein Speiseplan da."}</p>`;return}
@@ -530,9 +579,9 @@ function renderFood(){const v=$("view");
   const cards=FCAT.filter(([c])=>f[c]).map(([c,l,ic,cv])=>{let body;
     if(c==="suppe")body=f[c].split(/ oder /).map((p,i)=>i?`<div class="alt"><small>oder</small><div class="main">${dishHTML(p)}</div></div>`:`<div class="main">${dishHTML(p)}</div>`).join("");
     else{const [m,sd]=dishSplit(f[c]);body=`<div class="main">${dishHTML(m)}</div>${sd?`<div class="side">${dishHTML(sd)}</div>`:""}`}
-    return `<article class="fcard" style="--fc:var(${cv})"><div class="lab"><i aria-hidden="true">${ic}</i>${l}${/\bvegan/i.test(f[c])?`<span class="tag">vegan</span>`:""}</div>${body}</article>`}).join("");
+    return `<article class="fcard" tabindex="0" role="button" aria-expanded="false" style="--fc:var(${cv})"><div class="lab"><i aria-hidden="true">${ic}</i>${l}${/\bvegan/i.test(f[c])?`<span class="tag">vegan</span>`:""}</div>${body}${algLine(f[c])}</article>`}).join("");
   h+=cards?`<div class="fcards">${cards}</div>`:`<div class="fnone">Für diesen Tag steht nichts im Speiseplan.</div>`;
-  h+=`<p class="note">Wird jede Woche automatisch übernommen${food.aktualisiert?` · zuletzt am ${new Date(food.aktualisiert+"T12:00").toLocaleDateString("de-AT")}`:""}. Kleine Buchstaben = Allergene.</p>`;
+  h+=`<p class="note">Tippe auf ein Gericht, dann stehen die Allergene ausgeschrieben dabei.</p>`+algLegend()+`<p class="note">Wird jede Woche automatisch übernommen${food.aktualisiert?` · zuletzt am ${new Date(food.aktualisiert+"T12:00").toLocaleDateString("de-AT")}`:""}.</p>`;
   v.innerHTML=h;const sb=v.querySelector(".strip .sel");if(sb)sb.scrollIntoView({inline:"center",block:"nearest"});
 }
 
@@ -543,8 +592,8 @@ function renderFoodWeek(show){const v=$("view"),days=show.slice(0,7);
   let h=`<div class="head"><h2>Speiseplan</h2><div class="count">Personal · ${days.length} Tage</div></div><div class="fweek" style="--n:${days.length}"><div class="fw-h"></div>`;
   h+=days.map(x=>{const dd=new Date(x+"T12:00"),isT=x===todayStr;return `<div class="fw-h${isT?" t":""}${dd.getDay()%6===0?" we":""}"><b>${isT?"heute":WDL[dd.getDay()]}</b><span>${dd.getDate()}. ${MON[dd.getMonth()]}</span></div>`}).join("");
   FCAT.forEach(([c,l,ic,cv])=>{if(!days.some(x=>food.tage[x][c]))return;
-    h+=`<div class="fw-l" style="--fc:var(${cv})"><i aria-hidden="true">${ic}</i>${l}</div>`+days.map(x=>{const t=food.tage[x][c];return `<div class="fw-c${x===todayStr?" t":""}" style="--fc:var(${cv})">${foodBody(c,t)}${t&&/\bvegan/i.test(t)?`<span class="tag">vegan</span>`:""}</div>`}).join("")});
-  h+=`</div><p class="note">Wird jede Woche automatisch übernommen${food.aktualisiert?` · zuletzt am ${new Date(food.aktualisiert+"T12:00").toLocaleDateString("de-AT")}`:""}. Kleine Buchstaben = Allergene.</p>`;
+    h+=`<div class="fw-l" style="--fc:var(${cv})"><i aria-hidden="true">${ic}</i>${l}</div>`+days.map(x=>{const t=food.tage[x][c];return `<div class="fw-c${x===todayStr?" t":""}" style="--fc:var(${cv})" tabindex="0">${foodBody(c,t)}${t&&/\bvegan/i.test(t)?`<span class="tag">vegan</span>`:""}${t?algLine(t):""}</div>`}).join("")});
+  h+=`</div><p class="note">Mit der Maus auf ein Gericht zeigen, dann stehen die Allergene ausgeschrieben dabei.</p>`+algLegend()+`<p class="note">Wird jede Woche automatisch übernommen${food.aktualisiert?` · zuletzt am ${new Date(food.aktualisiert+"T12:00").toLocaleDateString("de-AT")}`:""}.</p>`;
   v.innerHTML=h}
 
 /* ---------- Profil / Anmelden ---------- */
@@ -559,6 +608,9 @@ function renderSheet(){
     ab.innerHTML="";ab.hidden=true;cl.className="btn";
     ob.innerHTML=`<button class="lnk" id="logout">Abmelden</button>`;
     const vw=getView();$("viewBox").innerHTML=`<b>Ansicht</b> <span class="demoTag">Demo</span><div class="seg" role="group" aria-label="Ansicht"><button data-v="mitarbeiter" aria-pressed="${vw==="mitarbeiter"}">Mitarbeiter:in</button><button data-v="leitung" aria-pressed="${vw==="leitung"}">Leitung</button></div><small>${vw==="leitung"?"Die Leitung sieht Krankenstände – wichtig für die Einteilung.":"Bei anderen steht nur „abwesend“, ohne Grund."} Im Echtbetrieb hängt das an der persönlichen Anmeldung.</small>`;
+    const th=getTheme();$("themeBox").innerHTML=`<b>Darstellung</b><div class="seg" role="group" aria-label="Darstellung"><button data-th="dark" aria-pressed="${th==="dark"}">🌙 Dunkel</button><button data-th="light" aria-pressed="${th==="light"}">☀️ Hell</button></div><small>Hell ist besser lesbar am Beamer und in der Sonne.</small>`;
+    const inst=matchMedia("(display-mode: standalone)").matches||navigator.standalone;$("instBox").hidden=!!inst;
+    if(!inst)$("instBox").innerHTML=`<details><summary><b>📲 Als App installieren</b></summary><ol class="steps"><li><b>iPhone:</b> in Safari unten auf <b>Teilen</b> <span aria-hidden="true">⬆︎</span> tippen, dann <b>„Zum Home-Bildschirm“</b>.</li><li><b>Android:</b> in Chrome oben rechts auf <b>⋮</b>, dann <b>„App installieren“</b>.</li><li>Fertig – die App startet dann wie jede andere, auch ohne Netz.</li></ol></details>`;
     $("info").innerHTML=`<b>✓ Angemeldet</b><br>${p?(st?"Plan vom "+esc(st):esc(mLabel(month))):"–"}${p&&p.savedAt?` · aktualisiert ${new Date(p.savedAt).toLocaleDateString("de-AT")}`:""}<br>Dein Name bleibt nur auf diesem Handy.`;
 }
 let pickOpen=false;
@@ -569,6 +621,17 @@ $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))$("sheet").clos
 $("who").onchange=e=>{setMe(e.target.value);monthWho=null;applyView();render()};
 $("sheet").addEventListener("click",e=>{const vb=e.target.closest("[data-v]");if(vb){ls.set("bp-view",vb.dataset.v);applyView();renderSheet();render()}});
 $("sheet").addEventListener("click",e=>{if(e.target.id==="logout")logout()});
+$("sheet").addEventListener("click",e=>{const tb=e.target.closest("[data-th]");if(tb){setTheme(tb.dataset.th);renderSheet()}});
+$("dsB").onclick=()=>openInfo("Datenschutz & Sicherheit",`<ul class="ds">
+<li><b>Verschlüsselt:</b> Der Dienstplan liegt nur verschlüsselt auf dem Server (AES-256). Ohne Passwort ist er nicht lesbar.</li>
+<li><b>Dein Name bleibt auf deinem Handy.</b> Die App schickt nicht, wer du bist oder wann du schaust.</li>
+<li><b>Kein Tracking:</b> keine Werbung, keine Statistik, keine Ortung, keine fremden Server oder Schriften.</li>
+<li><b>Rechte nach Rolle:</b> Krankenstände sieht nur die Leitung. Alle anderen sehen nur „abwesend“, ohne Grund.</li>
+<li><b>Keine Pflicht zum Nachschauen:</b> Die App schickt keine Nachrichten. Dienständerungen werden weiter persönlich besprochen.</li>
+<li><b>Ohne Netz:</b> Der zuletzt geladene Plan bleibt verschlüsselt auf dem Handy, damit man ihn auch ohne Empfang sieht. „Abmelden“ löscht den Schlüssel – danach ist er nicht mehr lesbar.</li>
+<li><b>Datenquelle:</b> der offizielle Dienstplan (Excel-Export), übernommen im Hintergrund am PC. Der Speiseplan kommt aus dem öffentlichen PDF.</li>
+<li><b>Im Echtbetrieb:</b> Betrieb im Klinik-Intranet, persönliche Zugänge statt einem gemeinsamen Passwort.</li>
+</ul><p class="note">Diese Demo enthält nur Beispieldaten.</p>`);
 $("sheet").addEventListener("submit",async e=>{e.preventDefault();const pw=$("pw").value,err=$("pwErr"),btn=e.target.querySelector("button");
   btn.disabled=true;btn.textContent="…";err.hidden=true;
   try{const d=await login(pw);if(d){use(d);$("sheet").close();if(!getMe())openSheet()}else{err.textContent="Passwort stimmt nicht.";err.hidden=false}}
@@ -595,7 +658,14 @@ $("view").addEventListener("click",e=>{const t=e.target;
   if(t.closest("#backB")){history.back();setTimeout(()=>{if(backTo)backHome()},300);return}
   const cd=t.closest(".cd,.tc");if(cd){if(BACKN[mode]){const tw=document.querySelector(".tw");backTo={mode,month,y:scrollY,tx:tw?tw.scrollLeft:0,ty:tw?tw.scrollTop:0};history.pushState({bp:"tag"},"")}day=+cd.dataset.d;go("day");return}
   if(t.closest("#pickMe")){openSheet();return}
+  const fc=t.closest(".fcard,.fw-c");if(fc&&!t.closest("summary")){const o=fc.classList.toggle("open");if(fc.hasAttribute("aria-expanded"))fc.setAttribute("aria-expanded",o);return}
+  if(t.closest("#printB")){print();return}
   if(t.id==="mBack"){monthWho=null;render()}});
+/* Drucken (Aushang): immer ohne Krankenstand-Grund, wie in der Mitarbeiter-Ansicht */
+let printView=null;
+addEventListener("beforeprint",()=>{if(mode==="team"&&getView()==="leitung"){printView="leitung";ls.set("bp-view","mitarbeiter");applyView();render()}});
+addEventListener("afterprint",()=>{if(printView){ls.set("bp-view",printView);printView=null;applyView();render()}});
+$("view").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".fcard,.fw-c")){e.preventDefault();e.target.click()}});
 $("view").addEventListener("change",e=>{if(e.target.id==="mWho"){monthWho=e.target.value===getMe()?null:e.target.value;render()}});
 // Wischen im Tag-Modus
 let tx=null,ty=null;

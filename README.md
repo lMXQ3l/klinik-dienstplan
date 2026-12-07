@@ -1,4 +1,4 @@
-# Klinik Dienstplan – Demo
+# Klinikküche Dienstplan – Demo
 
 Dienstplan und Mitarbeiter-Speiseplan als Web-App fürs Handy. Diese Demo enthält **Beispieldaten**.
 Demo-Passwort: `demo`
