@@ -19,7 +19,7 @@ def enc(obj, pw):
 
 
 # ---- people (invented; the presenter's own name is the only real one, without sick leave) ----
-BOSS, DEPUTY, PRESENTER = "Brandstätter, Karin", "Leitner, Paul", "Schäfer, Marian"
+BOSS, DEPUTY, PRESENTER = "Kern, Jörg", "Leitner, Paul", "Schäfer, Marian"
 DEPUTY2 = "Hofer, Markus"                           # steps in when boss and deputy are both away
 DEPUTY3 = "Gruber, Lukas"                           # last resort
 SPECIAL = ["Lang, Petra", "Fuchs, Martina"]          # Sonderdienst (S) on many weekdays
