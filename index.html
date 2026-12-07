@@ -226,7 +226,7 @@ body.locked .top .msel,body.locked .top .av,body.locked .tabs,body.locked .top{d
  .board>.grp.slim{grid-area:l}.bcol{display:grid;gap:10px;align-content:start}.bcol.c1{grid-area:a}.bcol.c2{grid-area:b}.bcol.c3{grid-area:c}
  .bcol:empty{display:none}
 }
-.cd .sn{display:none}.me .next.nd{display:none}
+.cd .sn{display:none}.backb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--blue);border-radius:99px;padding:8px 14px;font-size:15px;font-weight:700;margin:0 0 12px}.me .next.nd{display:none}
 .gate h1 .gk{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
 /* ---------- PC ab 1000 px ---------- */
 @media (min-width:1000px){
@@ -444,7 +444,7 @@ function renderDay(){
   const free=p.people.filter(x=>!(x.days[day-1]||"").trim()&&!sickWE.has(x.name));
   const nxt=x=>{const ns=nextShift(x.name,month,day);return ns?(ns.m===month&&ns.d===day+1?`morgen ${ns.c}`:`${WD[dt(ns.m,ns.d).getDay()]} ${ns.d}. ${ns.c}`):""};
   const chipF=x=>`<div class="rw${x.name===me?" mine":""}"><span class="n">${nm(x.name)}</span><small class="nx">${esc(nxt(x))}</small>${x.info?`<small>${esc(x.info)}</small>`:""}</div>`;
-  v.innerHTML=meCard(p)+`<div class="strip" id="strip" role="tablist" aria-label="Tage">${strip}</div>`+
+  v.innerHTML=(backTo?`<button class="backb" id="backB">← Zurück zum ${BACKN[backTo.mode]}</button>`:"")+meCard(p)+`<div class="strip" id="strip" role="tablist" aria-label="Tage">${strip}</div>`+
    `<div class="head"><div><h2>${WDL[d.getDay()]}, ${day}. ${MON[d.getMonth()]}</h2>${hol?`<div class="note" style="margin:4px 0 0;color:var(--red)">${esc(hol)}</div>`:""}</div><div class="count"><b>${nWork}</b>im Dienst${getView()==="leitung"&&nSick?`<span class="sk">${nSick} krank</span>`:""}</div></div>`+
    `<div class="board">${work.length?"":`<p class="empty">An diesem Tag ist niemand eingetragen.</p>`}${groups.L?grp("L","slim"):""}<div class="bcol c1">${work.filter(c=>c!=="L"&&c!=="T").map(c=>grp(c,"")).join("")}</div><div class="bcol c2">${groups.T?grp("T",""):""}</div><div class="bcol c3">${off.map(c=>grp(c,"off")).join("")}${free.length?`<details class="grp off" style="--gc:var(--mut)"${freeOpen?" open":""} id="freeD"><summary><h3><span>Frei</span><em>${free.length}</em></h3></summary><div class="rows"><p class="fh">Nächster Dienst</p>${free.slice().sort((a,b)=>a.name.localeCompare(b.name,"de")).map(chipF).join("")}</div></details>`:""}</div></div>`+
    (sws.length?`<p class="swl">↔ Getauscht: ${sws.map(c=>{const d1=inD(c.d1,dk(month,day));return esc(`${short(d1?c.b:c.a)} kommt für ${short(d1?c.a:c.b)}`)}).join(" · ")}</p>`:"")+
@@ -580,13 +580,20 @@ DESK.addEventListener("change",()=>{freeOpen=DESK.matches;if(data)render()});
 function render(){renderTop();if(mode==="food")renderFood();else if(mode==="team")renderTeam();else if(mode==="month")renderMonth();else renderDay();
   const tb=$("todayB");tb.hidden=!plans[todayKey]||mode==="food"||(month===todayKey&&(mode!=="day"||day===now.getDate()))}
 const go=m=>{mode=m;ls.set("bp-mode",m);render();scrollTo({top:0})};
-document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-mode]");if(b)go(b.dataset.mode)});
+/* Zurück: vom Tag wieder in Team oder Monat, an dieselbe Stelle */
+let backTo=null;
+const BACKN={team:"Team",month:"Monat"};
+function backHome(){if(!backTo)return;const b=backTo;backTo=null;month=b.month;mode=b.mode;ls.set("bp-mode",b.mode);render();
+  requestAnimationFrame(()=>{scrollTo({top:b.y});const tw=document.querySelector(".tw");if(tw){tw.scrollLeft=b.tx;tw.scrollTop=b.ty}})}
+addEventListener("popstate",()=>{if(backTo)backHome()});
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-mode]");if(b){backTo=null;go(b.dataset.mode)}});
 $("month").onchange=e=>{month=e.target.value;day=null;render()};
 $("todayB").onclick=()=>{const same=month===todayKey;month=todayKey;if(same&&mode==="day")setDay(now.getDate());else{day=now.getDate();render()}scrollTo({top:0,behavior:"smooth"})};
 $("view").addEventListener("click",e=>{const t=e.target;
   const sd=t.closest(".day[data-d]");if(sd){setDay(+sd.dataset.d);return}
   const fd=t.closest(".day[data-fk]");if(fd){foodDay=fd.dataset.fk;renderFood();return}
-  const cd=t.closest(".cd,.tc");if(cd){day=+cd.dataset.d;go("day");return}
+  if(t.closest("#backB")){history.back();setTimeout(()=>{if(backTo)backHome()},300);return}
+  const cd=t.closest(".cd,.tc");if(cd){if(BACKN[mode]){const tw=document.querySelector(".tw");backTo={mode,month,y:scrollY,tx:tw?tw.scrollLeft:0,ty:tw?tw.scrollTop:0};history.pushState({bp:"tag"},"")}day=+cd.dataset.d;go("day");return}
   if(t.closest("#pickMe")){openSheet();return}
   if(t.id==="mBack"){monthWho=null;render()}});
 $("view").addEventListener("change",e=>{if(e.target.id==="mWho"){monthWho=e.target.value===getMe()?null:e.target.value;render()}});
