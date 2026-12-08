@@ -607,7 +607,7 @@ $("who").onchange=e=>{setMe(e.target.value);monthWho=null;applyView();render()};
 $("sheet").addEventListener("click",e=>{const vb=e.target.closest("[data-v]");if(vb){ls.set("bp-view",vb.dataset.v);applyView();renderSheet();render()}});
 $("sheet").addEventListener("click",e=>{if(e.target.id==="logout")logout()});
 $("dsB").onclick=()=>openInfo("Datenschutz & Sicherheit",`<ul class="ds">
-<li><b>Verschlüsselt:</b> Der Dienstplan liegt nur verschlüsselt auf dem Server (AES-256). Ohne Passwort ist er nicht lesbar.</li>
+<li><b>Verschlüsselt:</b> Der Dienstplan ist verschlüsselt gespeichert, so sicher wie beim Online-Banking (AES-256). Ohne Passwort ist er nicht lesbar.</li>
 <li><b>Dein Name bleibt auf deinem Handy.</b> Die App schickt nicht, wer du bist oder wann du schaust.</li>
 <li><b>Kein Tracking:</b> keine Werbung, keine Statistik, keine Ortung, keine fremden Server oder Schriften.</li>
 <li><b>Rechte nach Rolle:</b> Krankenstände sieht nur die Leitung. Alle anderen sehen nur „abwesend“, ohne Grund.</li>
