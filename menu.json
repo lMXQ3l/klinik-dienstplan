@@ -1,1 +1,158 @@
-{"aktualisiert": "2026-12-06", "wochen": [{"kw": 49, "von": "2026-11-30", "bis": "2026-12-06", "quelle": "Foto Aushang"}, {"kw": 50, "von": "2026-12-07", "bis": "2026-12-13", "quelle": "speiseplan_w5026.pdf"}], "tage": {"2026-11-30": {"suppe": "Tafelspitzbouillon mit Backerbsen {A,C,G} oder Tomatencremesuppe {A,G,L}", "klassiker": "Spaghetti {A,C} mit Bolognese vom Rind {L} oder Tomatensauce {L} und Parmesan {C,G}, Salat", "chef": "Gebratenes Forellenfilet {A,D} auf Kartoffel-Kohlrabiragout {F,G,O}, Salat", "fleischlos": "Überbackener Karfiol mit Bechamel {A,C,G} und Kartoffeln, Salat", "topf": "Tafelspitzbouillon mit Speckknödel {A,C,G}"}, "2026-12-01": {"suppe": "Zucchinicremesuppe {A,G,L} oder Gemüsebouillon mit Nudeln {A}", "klassiker": "Entenkeule mit Natursauce, Blaukraut {A} und Kartoffelknödel {A,C,G}, Salat", "chef": "Kaiserschmarrn {A,C,G} mit Zwetschkenröster", "fleischlos": "Vegetarische Holzfällerspätzle {A,C} mit Parmesan {C,G}, Salat", "topf": "Vegane Karotten-Ingwersuppe mit asiatischer Krauttasche {A,F,N,O}"}, "2026-12-02": {"suppe": "Kartoffelsuppe {G,L} oder Gemüsebouillon mit Frittaten {A,C,G}", "klassiker": "Wiener Schnitzel vom Schwein {A,C} mit Petersilienkartoffeln, Preiselbeeren und Zitrone, Salat", "chef": "Überbackenes Gemüse-Eieromelette {A,C,G}, Salat", "fleischlos": "Vegane Bandnudeln {A} mit Linsen-Tomatensugo {A,L,O}, Salat", "topf": "Franz. Zwiebelsuppe mit Käsecroutons {A,G}"}, "2026-12-03": {"suppe": "Tafelspitzbouillon mit Leberreisspätzle {A} oder Broccolicremesuppe {A,G,L}", "klassiker": "Japanische Mie-Nudelpfanne {A,C,F,L,N} mit Hähnchen, Salat", "chef": "Kiachl {A,C,G} mit Sauerkraut {A,G} oder Preiselbeeren mit Staubzucker", "fleischlos": "Kürbislasagne {A,C,G}, Salat", "topf": "Vegane Trüffelschaumsuppe {O} mit Blätterteiggebäck {A}"}, "2026-12-04": {"suppe": "Gemüsebouillon mit Grießnockerln {A,C} oder Karottencremesuppe {A,G,L}", "klassiker": "Schweinsbraten {M} mit Natursauce, Schlamperkraut {A,G} und Semmelknödel {A,C,G}, Salat", "chef": "Gebratene Kartoffel-Käselaibchen {C,G} mit Rohnen-Zwiebel {O}, Salat", "fleischlos": "Veganes Chili sin Carne {L,O} mit Kornspitz {A}, Salat", "topf": "Curry-Kokossuppe mit Garnelenspieß {A,B,F}"}, "2026-12-05": {"suppe": "Gemüsebouillon mit Sternchen {A} oder Selleriecremesuppe {A,G,L}", "klassiker": "Zürcher Kalbsrahmgeschnetzeltes {A,F,G,L,O} mit Eierspätzle {A,C} und Karotten, Salat", "fleischlos": "Käsekrapfen {A,C,G} mit Tomatenragout, Salat"}, "2026-12-06": {"suppe": "Gemüsebouillon mit Grießnockerln {A,C} oder Kürbiscremesuppe {A,G,L}", "klassiker": "Zwiebelrostbraten {A,F,L} mit Kroketten {G,O} und Bohnen, Salat", "fleischlos": "Hausgemachter Bio-Pilz-Kartoffelstrudel {A,G,O} mit Schnittlauchdip {G}, Salat"}, "2026-12-07": {"suppe": "Tafelspitzbouillon mit Frittaten {A,C,G} oder Tomatencremesuppe {A,G,L}", "klassiker": "Hackbraten {A,C,M} mit Natursauce, Kartoffelpüree {G} und Erbsen, Salat", "chef": "Gemüsetagliatelle {A,C,L} mit Räucherlachssauce {C,D,G}, Salat", "fleischlos": "Kürbisknödel {A,C,G} mit Salbeibutter {G} und Rucola, Salat", "topf": "Suppe vom Tiroler Graukäse {A,G}"}, "2026-12-08": {"suppe": "Kürbiscremesuppe {A,G,L} oder Gemüsebouillon mit Nudeln {A}", "klassiker": "Bio-Selchfleisch mit Natursauce, Kartoffelknödel {A,C,G} und eingemachtem Kraut {A,G}, Salat", "fleischlos": "Veganer Zucchini-Kartoffelstrudel {A,O} mit Tomatenragout, Salat"}, "2026-12-09": {"suppe": "Bouillon mit Gemüse {L} oder Zucchinicremesuppe {A,G,L}", "klassiker": "\"Chicken Potatoe\" Hühnerfleisch mit Brokkoli {A,F,G,L,O} und Rahmsauce {G}, Salat", "chef": "Spaghetti Carbonara {A,C,G} mit Parmesan {C,G}, Salat", "fleischlos": "Veganer Gemüseburger {A,L,N} mit weißer BBQ Sauce {A,F,M} und pikantem Krautsalat {G}", "topf": "Asia Suppentopf mit Huhn {A,C,F,L,N}"}, "2026-12-10": {"suppe": "Gemüsebouillon mit Grießnockerln {A,C} oder Kartoffelsuppe {G,L}", "klassiker": "Grillteller mit Kräuterbutter {G}, Pommes Frites und Cocktailsauce {C,M,O}, Salat", "chef": "Brösel-Nussnudeln {A,C,G,H} mit Beerenragout", "fleischlos": "Spinat-Tomatengnocchi mit Schafskäse {A,G}, Salat", "topf": "Vegane Gerstelsuppe mit Wurzelgemüse {A,L}"}, "2026-12-11": {"suppe": "Tafelspitzbouillon mit Sternchen {A} oder Broccolicremesuppe {A,G,L}", "klassiker": "Gebackenes Fischfilet {A,D} mit Kartoffelsalat nach Art des Hauses {C,G,L,M} und Sauerrahmdip {G}", "chef": "Hausgemachte Kartoffel-Topfenpaunzen {A,C,G} mit Kürbisragout {A,G,O}, Salat", "fleischlos": "Tiroler Schlutzkrapfen {A,C,G} mit brauner Butter {G} und Parmesan {C,G}, Salat", "topf": "Maiscremesuppe mit Tempura-Chicken {A,C,G}"}, "2026-12-12": {"suppe": "Grießnockerlsuppe {A,C} oder Karottencremesuppe {A,G,L}", "klassiker": "Gebratenes Hühnerbrüstchen mit Ratatouillegemüse und Couscous {A}, Salat", "fleischlos": "Rösti mit Gemüse überbacken {G,L} und Sauerrahmdip {G}, Salat"}, "2026-12-13": {"suppe": "Selleriecremesuppe {A,G,L} oder Tafelspitzbouillon mit Backerbsen {A,C,G}", "klassiker": "Wiener Schnitzel vom Schwein {A,C} mit Petersilienkartoffeln, Preiselbeeren und Zitrone, Salat", "fleischlos": "Gefüllte Kartoffeltaschen {G} mit Apfelrotkraut {A}, Salat"}}}
+{
+ "aktualisiert": "2026-12-11",
+ "wochen": [
+  {
+   "kw": 49,
+   "von": "2026-11-30",
+   "bis": "2026-12-06",
+   "quelle": "Foto Aushang"
+  },
+  {
+   "kw": 50,
+   "von": "2026-12-07",
+   "bis": "2026-12-13",
+   "quelle": "speiseplan_w5026.pdf"
+  },
+  {
+   "kw": 51,
+   "von": "2026-12-14",
+   "bis": "2026-12-20",
+   "quelle": "Speiseplan-KW-51-2026-Plan-3.pdf"
+  }
+ ],
+ "tage": {
+  "2026-11-30": {
+   "suppe": "Tafelspitzbouillon mit Backerbsen {A,C,G} oder Tomatencremesuppe {A,G,L}",
+   "klassiker": "Spaghetti {A,C} mit Bolognese vom Rind {L} oder Tomatensauce {L} und Parmesan {C,G}, Salat",
+   "chef": "Gebratenes Forellenfilet {A,D} auf Kartoffel-Kohlrabiragout {F,G,O}, Salat",
+   "fleischlos": "Überbackener Karfiol mit Bechamel {A,C,G} und Kartoffeln, Salat",
+   "topf": "Tafelspitzbouillon mit Speckknödel {A,C,G}"
+  },
+  "2026-12-01": {
+   "suppe": "Zucchinicremesuppe {A,G,L} oder Gemüsebouillon mit Nudeln {A}",
+   "klassiker": "Entenkeule mit Natursauce, Blaukraut {A} und Kartoffelknödel {A,C,G}, Salat",
+   "chef": "Kaiserschmarrn {A,C,G} mit Zwetschkenröster",
+   "fleischlos": "Vegetarische Holzfällerspätzle {A,C} mit Parmesan {C,G}, Salat",
+   "topf": "Vegane Karotten-Ingwersuppe mit asiatischer Krauttasche {A,F,N,O}"
+  },
+  "2026-12-02": {
+   "suppe": "Kartoffelsuppe {G,L} oder Gemüsebouillon mit Frittaten {A,C,G}",
+   "klassiker": "Wiener Schnitzel vom Schwein {A,C} mit Petersilienkartoffeln, Preiselbeeren und Zitrone, Salat",
+   "chef": "Überbackenes Gemüse-Eieromelette {A,C,G}, Salat",
+   "fleischlos": "Vegane Bandnudeln {A} mit Linsen-Tomatensugo {A,L,O}, Salat",
+   "topf": "Franz. Zwiebelsuppe mit Käsecroutons {A,G}"
+  },
+  "2026-12-03": {
+   "suppe": "Tafelspitzbouillon mit Leberreisspätzle {A} oder Broccolicremesuppe {A,G,L}",
+   "klassiker": "Japanische Mie-Nudelpfanne {A,C,F,L,N} mit Hähnchen, Salat",
+   "chef": "Kiachl {A,C,G} mit Sauerkraut {A,G} oder Preiselbeeren mit Staubzucker",
+   "fleischlos": "Kürbislasagne {A,C,G}, Salat",
+   "topf": "Vegane Trüffelschaumsuppe {O} mit Blätterteiggebäck {A}"
+  },
+  "2026-12-04": {
+   "suppe": "Gemüsebouillon mit Grießnockerln {A,C} oder Karottencremesuppe {A,G,L}",
+   "klassiker": "Schweinsbraten {M} mit Natursauce, Schlamperkraut {A,G} und Semmelknödel {A,C,G}, Salat",
+   "chef": "Gebratene Kartoffel-Käselaibchen {C,G} mit Rohnen-Zwiebel {O}, Salat",
+   "fleischlos": "Veganes Chili sin Carne {L,O} mit Kornspitz {A}, Salat",
+   "topf": "Curry-Kokossuppe mit Garnelenspieß {A,B,F}"
+  },
+  "2026-12-05": {
+   "suppe": "Gemüsebouillon mit Sternchen {A} oder Selleriecremesuppe {A,G,L}",
+   "klassiker": "Zürcher Kalbsrahmgeschnetzeltes {A,F,G,L,O} mit Eierspätzle {A,C} und Karotten, Salat",
+   "fleischlos": "Käsekrapfen {A,C,G} mit Tomatenragout, Salat"
+  },
+  "2026-12-06": {
+   "suppe": "Gemüsebouillon mit Grießnockerln {A,C} oder Kürbiscremesuppe {A,G,L}",
+   "klassiker": "Zwiebelrostbraten {A,F,L} mit Kroketten {G,O} und Bohnen, Salat",
+   "fleischlos": "Hausgemachter Bio-Pilz-Kartoffelstrudel {A,G,O} mit Schnittlauchdip {G}, Salat"
+  },
+  "2026-12-07": {
+   "suppe": "Tafelspitzbouillon mit Frittaten {A,C,G} oder Tomatencremesuppe {A,G,L}",
+   "klassiker": "Hackbraten {A,C,M} mit Natursauce, Kartoffelpüree {G} und Erbsen, Salat",
+   "chef": "Gemüsetagliatelle {A,C,L} mit Räucherlachssauce {C,D,G}, Salat",
+   "fleischlos": "Kürbisknödel {A,C,G} mit Salbeibutter {G} und Rucola, Salat",
+   "topf": "Suppe vom Tiroler Graukäse {A,G}"
+  },
+  "2026-12-08": {
+   "suppe": "Kürbiscremesuppe {A,G,L} oder Gemüsebouillon mit Nudeln {A}",
+   "klassiker": "Bio-Selchfleisch mit Natursauce, Kartoffelknödel {A,C,G} und eingemachtem Kraut {A,G}, Salat",
+   "fleischlos": "Veganer Zucchini-Kartoffelstrudel {A,O} mit Tomatenragout, Salat"
+  },
+  "2026-12-09": {
+   "suppe": "Bouillon mit Gemüse {L} oder Zucchinicremesuppe {A,G,L}",
+   "klassiker": "\"Chicken Potatoe\" Hühnerfleisch mit Brokkoli {A,F,G,L,O} und Rahmsauce {G}, Salat",
+   "chef": "Spaghetti Carbonara {A,C,G} mit Parmesan {C,G}, Salat",
+   "fleischlos": "Veganer Gemüseburger {A,L,N} mit weißer BBQ Sauce {A,F,M} und pikantem Krautsalat {G}",
+   "topf": "Asia Suppentopf mit Huhn {A,C,F,L,N}"
+  },
+  "2026-12-10": {
+   "suppe": "Gemüsebouillon mit Grießnockerln {A,C} oder Kartoffelsuppe {G,L}",
+   "klassiker": "Grillteller mit Kräuterbutter {G}, Pommes Frites und Cocktailsauce {C,M,O}, Salat",
+   "chef": "Brösel-Nussnudeln {A,C,G,H} mit Beerenragout",
+   "fleischlos": "Spinat-Tomatengnocchi mit Schafskäse {A,G}, Salat",
+   "topf": "Vegane Gerstelsuppe mit Wurzelgemüse {A,L}"
+  },
+  "2026-12-11": {
+   "suppe": "Tafelspitzbouillon mit Sternchen {A} oder Broccolicremesuppe {A,G,L}",
+   "klassiker": "Gebackenes Fischfilet {A,D} mit Kartoffelsalat nach Art des Hauses {C,G,L,M} und Sauerrahmdip {G}",
+   "chef": "Hausgemachte Kartoffel-Topfenpaunzen {A,C,G} mit Kürbisragout {A,G,O}, Salat",
+   "fleischlos": "Tiroler Schlutzkrapfen {A,C,G} mit brauner Butter {G} und Parmesan {C,G}, Salat",
+   "topf": "Maiscremesuppe mit Tempura-Chicken {A,C,G}"
+  },
+  "2026-12-12": {
+   "suppe": "Grießnockerlsuppe {A,C} oder Karottencremesuppe {A,G,L}",
+   "klassiker": "Gebratenes Hühnerbrüstchen mit Ratatouillegemüse und Couscous {A}, Salat",
+   "fleischlos": "Rösti mit Gemüse überbacken {G,L} und Sauerrahmdip {G}, Salat"
+  },
+  "2026-12-13": {
+   "suppe": "Selleriecremesuppe {A,G,L} oder Tafelspitzbouillon mit Backerbsen {A,C,G}",
+   "klassiker": "Wiener Schnitzel vom Schwein {A,C} mit Petersilienkartoffeln, Preiselbeeren und Zitrone, Salat",
+   "fleischlos": "Gefüllte Kartoffeltaschen {G} mit Apfelrotkraut {A}, Salat"
+  },
+  "2026-12-14": {
+   "suppe": "Tafelspitzbouillon mit Backerbsen {A,C,G} oder Tomatencremesuppe {A,G,L}",
+   "klassiker": "Tiroler Bio-Bratwurst mit Currysauce {A,F} und Röstkartoffeln, Salat",
+   "chef": "\"Paella\" Reistopf mit Huhn und Gemüse {L} und Parmesan {C,G}, Salat",
+   "fleischlos": "Vegane Krautfleckerl {A}, Salat",
+   "topf": "Kartoffelrahmsuppe {A,G,L} mit Bio-Pilzen und Blätterteiggebäck {A,C,G}"
+  },
+  "2026-12-15": {
+   "suppe": "Zucchinicremesuppe {A,G,L} oder Gemüsebouillon mit Nudeln {A}",
+   "klassiker": "Rindfleischstreifen \"Stroganoff\" {A,F,G,L,M} mit Bröselnudeln {A,C}, Salat",
+   "chef": "Käsespätzle {A,C,G} mit Röstzwiebel {A}, Salat",
+   "fleischlos": "Vegane Frühlingsrollen {A,F,N} auf Glasnudelsalat {A,F,N} und Chili Dip {A,F}",
+   "topf": "Chili con Carne mit Weißbrot {A,F,L}"
+  },
+  "2026-12-16": {
+   "suppe": "Kartoffelsuppe {G,L} oder Gemüsebouillon mit Frittaten {A,C,G}",
+   "klassiker": "Kebapteller vom Huhn {G} mit gebratenem Reis und Sauerrahmsauce {G}, Salat",
+   "chef": "Sauerrahmschmarrn {A,C,G} mit Staubzucker und Kirschragout",
+   "fleischlos": "Serviettenknödel {A,C,G} mit Bio-Rahmpilzen {A,F,G,L}, Salat",
+   "topf": "Vegane Minestrone {A,L}"
+  },
+  "2026-12-17": {
+   "suppe": "Gemüsebouillion mit Leberreisspätzle {A} oder Broccolicremesuppe {A,G,L}",
+   "klassiker": "Schweineschnitzel mit Kürbispanade {A,C}, Kartoffel-Vogerlsalat {M}, Preiselbeeren und Zitrone",
+   "chef": "Hausgemachter Kürbis-Kartoffelstrudel {A,C,G} mit Schnittlauchdip {G}, Salat",
+   "fleischlos": "Spinatknödel {A,C,G} mit Gorgonzolarahmsauce {A,G},Salat",
+   "topf": "Kürbiscremesuppe mit gerösteten Kürbiskerne {A,G,L}"
+  },
+  "2026-12-18": {
+   "suppe": "Tafelspitzbouillon mit Grießnockerln {A,C} oder Karottencremesuppe {A,G,L}",
+   "klassiker": "Lachs-Spinat-Lasagne {A,C,D,G}, Salat",
+   "chef": "Schinkenrahmnudeln {A,C,F,G}, Salat",
+   "fleischlos": "Vegane Kichererbsen Bratlinge {A,F} auf Chinakohl-Karottensalat {M} und Tomatensalsa",
+   "topf": "Tafelspitzbouillon mit Tiroler Knödel {A,C,G}"
+  },
+  "2026-12-19": {
+   "suppe": "Gemüsebouillon mit Sternchen {A} oder Selleriecremesuppe {A,G,L}",
+   "klassiker": "Schweinefilet mit Tomaten-Paprikaragout und Eierspätzle {A,C}, Salat",
+   "fleischlos": "Camembert gebacken {A,G} mit Sauce Remoulade {C,M} und Kartoffeln, Salat"
+  },
+  "2026-12-20": {
+   "suppe": "Tafelspitzbouillon mit Grießnockerln {A,C} oder Kürbiscremesuppe {A,G,L}",
+   "klassiker": "Hühnerschnitzel gebacken {A,C,G} mit Butterreis, Preiselbeeren und Zitrone, Salat",
+   "fleischlos": "Kürbis-Kartoffelauflauf {C,G} mit Tomatensauce {L} Salat"
+  }
+ }
+}
